@@ -73,6 +73,8 @@
 
     .site-header .skip-link {z-index:100}
     .preview img {width:100%;height:100%;object-fit:contain;display:block}
+    .preview-oscilloscope {background:transparent;border:0;padding:0;}
+    .preview-oscilloscope img {object-fit:contain;}
   </style>
 </head>
 <body>
@@ -107,18 +109,8 @@
           <span class="status">Available</span>
         </div>
         <div class="resource-body">
-          <figure class="preview" role="img" aria-label="Illustrative membrane potential recordings showing an action potential and excitatory and inhibitory postsynaptic potentials">
-            <svg viewBox="0 0 300 225" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <rect width="300" height="225" fill="#101d26"/>
-              <g stroke="#334c5b" stroke-width=".8">
-                <path d="M22 42H280 M22 82H280 M22 122H280 M22 162H280"/>
-              </g>
-              <path d="M22 24V181H280" stroke="#638191" fill="none"/>
-              <path d="M22 157H62 Q77 157 88 144 Q97 131 101 66 L104 30 Q108 45 112 125 Q116 172 126 174 Q144 157 170 157H280" fill="none" stroke="#91f3c7" stroke-width="2.8" stroke-linejoin="round"/>
-              <path d="M22 157H52 Q62 137 73 138 Q96 157 142 157" stroke="#8dcfff" stroke-width="2" fill="none"/>
-              <path d="M22 157H164 Q175 173 187 172 Q210 157 280 157" stroke="#bf91eb" stroke-width="2" fill="none"/>
-              <text x="151" y="204" fill="#abc0cb" text-anchor="middle" font-size="12">Membrane potential</text>
-            </svg>
+          <figure class="preview preview-oscilloscope">
+            <img src="images/education_oscilloscope.svg" alt="Illustration of an oscilloscope displaying electrophysiological recordings" width="1456" height="720" loading="lazy" decoding="async">
           </figure>
           <div class="description">
             <p>Explore the electrical properties of excitable cells through interactive, biophysically based simulations of neuronal action potentials and synaptic integration. Investigate ionic currents, neuronal excitability, refractory periods, and excitatory and inhibitory synaptic mechanisms.</p>
