@@ -8,20 +8,16 @@
   <title>Education | Jorge Ramirez – Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: dark; --blue: #8dcfff; --soft: #aad3e7; --mint: #91f3c7; --panel: rgba(30,30,30,.85); }
+    :root { color-scheme: dark; --blue: #8dcfff; --soft: #aad3e7; --mint: #91f3c7; --panel: rgba(30,30,30,.85); --line:rgba(166,208,225,.17); --ink:#e8f1f5; --faint:#79939f; }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; font-family: 'Roboto', sans-serif; background: #000; color: var(--soft); }
     a { color: inherit; }
     a:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; border-radius: 3px; }
-    .skip-link { position: absolute; left: 12px; top: -80px; padding: 10px; background: var(--mint); color: #111; z-index: 5; }
+    .skip-link { position: absolute; left: 12px; top: -60px; padding: 8px 12px; background: var(--mint); color: #08131b; z-index: 100; border-radius:5px; }
     .skip-link:focus { top: 12px; }
-    header { background: #222; color: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    header .logo { font-size: 1.4rem; font-weight: 700; }
-    nav { display: flex; flex-wrap: wrap; gap: 12px 16px; }
-    nav a { color: #fff; text-decoration: none; font-weight: 500; }
-    nav a:hover, nav a[aria-current="page"] { color: var(--mint); }
+
     main { min-height: 78vh; padding: 36px 3vw 70px; }
     h1 { font-size: clamp(2rem, 4.6vw, 2.65rem); text-align: center; margin: 0 0 12px; }
     .intro { max-width: 730px; margin: 0 auto 50px; color: #b2c4d0; font-size: 1rem; line-height: 1.7; text-align: center; }
@@ -43,36 +39,95 @@
     .closing-note { max-width: 1150px; margin: 30px auto 0; font-size: .9rem; color: #92acbb; }
     footer { background: #000; border-top: 1px solid #252d33; padding: 20px 24px; text-align: center; font-size: .9rem; color: #9ac0dd; }
     @media (max-width: 680px) {
-      header { padding: 16px; }
-      nav { gap: 9px 13px; }
-      nav a { font-size: .88rem; }
+
       main { padding: 26px 16px 55px; }
       .intro { margin-bottom: 28px; }
       .resource-body { grid-template-columns: 1fr; gap: 14px; }
       .preview { width: min(100%, 400px); }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+    .site-header{color:var(--ink);font-family:Roboto,Arial,sans-serif;line-height:1.7;position:sticky;top:0;z-index:50;background:rgba(9,16,24,.93);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav-shell{max-width:1370px;margin:auto;min-height:74px;padding:12px clamp(16px,3vw,42px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-width:max-content}
+    .brand-mark{display:grid;place-items:center;width:39px;height:39px;border:1px solid rgba(145,243,199,.5);border-radius:10px;color:var(--mint);font:600 14px 'Roboto Mono',monospace;letter-spacing:-1px;background:rgba(145,243,199,.06)}
+    .brand-text{line-height:1.2;display:flex;flex-direction:column}.brand-text strong{font-size:14px;letter-spacing:.01em}.brand-text span{font:400 10px 'Roboto Mono',monospace;text-transform:uppercase;letter-spacing:.17em;color:var(--faint);margin-top:5px}
+    .site-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:5px}
+    .site-nav a{text-decoration:none;color:#c4d6df;font-size:13px;font-weight:500;padding:9px 10px;border-radius:7px;transition:background .2s,color .2s}
+    .site-nav a:hover,.site-nav a[aria-current="page"]{background:rgba(141,207,255,.08);color:var(--mint)}
+    .site-nav .nav-education{border:1px solid rgba(145,243,199,.32);color:var(--mint);margin-left:4px}
+    .menu-toggle{display:none;border:1px solid var(--line);color:var(--ink);background:#152430;padding:9px 13px;border-radius:9px;font:500 13px Roboto,sans-serif;cursor:pointer}
+
+    @media(max-width:1120px){.site-nav a{font-size:12px;padding:8px}.nav-shell{gap:10px}}
+    @media(max-width:960px){
+      .nav-shell{flex-wrap:wrap;min-height:65px}
+      .menu-toggle{display:inline-flex;align-items:center;gap:8px}
+      .site-nav{display:none;flex-basis:100%;width:100%;flex-direction:column;align-items:stretch;gap:3px;padding:9px 0 6px;border-top:1px solid var(--line)}
+      .site-nav.is-open{display:flex}.site-nav a{font-size:14px;margin:0;padding:11px 12px}
+      .site-nav .nav-education{margin-left:0}
+    }
+    @media(max-width:430px){
+      .brand-text strong{font-size:12px}
+      .brand-mark{width:34px;height:34px}
+      .menu-toggle{padding:8px 10px}
+    }
+
+    .site-header .skip-link {z-index:100}
+    .preview img {width:100%;height:100%;object-fit:contain;display:block}
   </style>
 </head>
 <body>
 <a href="#content" class="skip-link">Skip to content</a>
-<header>
-  <div class="logo">Jorge Ramirez-Lab</div>
-  <nav aria-label="Main navigation">
-    <a href="home.html">Home</a>
-    <a href="home.html#projects">Research</a>
-    <a href="home.html#news">News</a>
-    <a href="home.html#team">Team</a>
-    <a href="home.html#contact">Contact</a>
-    <a href="Gallery.html">Gallery</a>
-    <a href="education.html" aria-current="page">Education</a>
-    <a href="publications.html">Publications</a>
-  </nav>
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="index.html" aria-label="Jorge Ramirez Lab — landing page">
+      <span class="brand-mark" aria-hidden="true">JR</span>
+      <span class="brand-text"><strong>Jorge Ramirez Lab</strong><span>Neuroscience</span></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="home.html#about">Home</a>
+      <a href="home.html#projects">Research</a>
+      <a href="home.html#news">News</a>
+      <a href="home.html#team">Team</a>
+      <a href="home.html#contact">Contact</a>
+      <a href="Gallery.html">Gallery</a>
+      <a href="publications.html">Publications</a>
+      <a href="education.html" class="nav-education" aria-current="page">Education</a>
+    </nav>
+  </div>
 </header>
 <main id="content">
   <h1>Education</h1>
   <p class="intro">Interactive resources for learning neuroscience and physiology. Explore simulations and scientific visualizations designed to connect physiological concepts with experimental observations.</p>
   <ul class="resource-list">
+    <li>
+      <article class="resource-card" aria-labelledby="ephys-title">
+        <div class="resource-top">
+          <h2 id="ephys-title">Electrophysiology Virtual Lab</h2>
+          <span class="status">Available</span>
+        </div>
+        <div class="resource-body">
+          <figure class="preview" role="img" aria-label="Illustrative membrane potential recordings showing an action potential and excitatory and inhibitory postsynaptic potentials">
+            <svg viewBox="0 0 300 225" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+              <rect width="300" height="225" fill="#101d26"/>
+              <g stroke="#334c5b" stroke-width=".8">
+                <path d="M22 42H280 M22 82H280 M22 122H280 M22 162H280"/>
+              </g>
+              <path d="M22 24V181H280" stroke="#638191" fill="none"/>
+              <path d="M22 157H62 Q77 157 88 144 Q97 131 101 66 L104 30 Q108 45 112 125 Q116 172 126 174 Q144 157 170 157H280" fill="none" stroke="#91f3c7" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M22 157H52 Q62 137 73 138 Q96 157 142 157" stroke="#8dcfff" stroke-width="2" fill="none"/>
+              <path d="M22 157H164 Q175 173 187 172 Q210 157 280 157" stroke="#bf91eb" stroke-width="2" fill="none"/>
+              <text x="151" y="204" fill="#abc0cb" text-anchor="middle" font-size="12">Membrane potential</text>
+            </svg>
+          </figure>
+          <div class="description">
+            <p>Explore the electrical properties of excitable cells through interactive, biophysically based simulations of neuronal action potentials and synaptic integration. Investigate ionic currents, neuronal excitability, refractory periods, and excitatory and inhibitory synaptic mechanisms.</p>
+            <div class="meta">Interactive simulations · Electrophysiology · English / Spanish</div>
+            <a class="resource-link" href="electrophysiology_V_lab.html">Explore the virtual lab →</a>
+          </div>
+        </div>
+      </article>
+    </li>
     <li>
       <article class="resource-card" aria-labelledby="sensory-title">
         <div class="resource-top">
@@ -135,29 +190,19 @@
       </article>
     </li>
     <li>
-      <article class="resource-card" aria-labelledby="ephys-title">
+      <article class="resource-card" aria-labelledby="reflex-card-title">
         <div class="resource-top">
-          <h2 id="ephys-title">Electrophysiology Virtual Lab</h2>
+          <h2 id="reflex-card-title">Myotatic Reflex Simulator</h2>
           <span class="status">Available</span>
         </div>
         <div class="resource-body">
-          <figure class="preview" role="img" aria-label="Illustrative membrane potential recordings showing an action potential and excitatory and inhibitory postsynaptic potentials">
-            <svg viewBox="0 0 300 225" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <rect width="300" height="225" fill="#101d26"/>
-              <g stroke="#334c5b" stroke-width=".8">
-                <path d="M22 42H280 M22 82H280 M22 122H280 M22 162H280"/>
-              </g>
-              <path d="M22 24V181H280" stroke="#638191" fill="none"/>
-              <path d="M22 157H62 Q77 157 88 144 Q97 131 101 66 L104 30 Q108 45 112 125 Q116 172 126 174 Q144 157 170 157H280" fill="none" stroke="#91f3c7" stroke-width="2.8" stroke-linejoin="round"/>
-              <path d="M22 157H52 Q62 137 73 138 Q96 157 142 157" stroke="#8dcfff" stroke-width="2" fill="none"/>
-              <path d="M22 157H164 Q175 173 187 172 Q210 157 280 157" stroke="#bf91eb" stroke-width="2" fill="none"/>
-              <text x="151" y="204" fill="#abc0cb" text-anchor="middle" font-size="12">Membrane potential</text>
-            </svg>
+          <figure class="preview">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJyZWZsZXhBbmF0b215IiB2aWV3Qm94PSIwIDM1IDE1MzYgOTY1IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0icmVmbGV4LXRpdGxlIHJlZmxleC1kZXNjIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHdpZHRoPSIxNTM2IiBoZWlnaHQ9Ijk2NSI+PG1ldGFkYXRhPkNvcHlyaWdodCAyMDI2IEpvcmdlIFJhbcOtcmV6LUZyYW5jby4gT3JpZ2luYWwgYXJ0d29yazogQ0MgQlktTkMtU0EgNC4wIEludGVybmF0aW9uYWwuIGh0dHBzOi8vY3JlYXRpdmVjb21tb25zLm9yZy9saWNlbnNlcy9ieS1uYy1zYS80LjAvIFNvdXJjZTogaHR0cHM6Ly9qcmFtaXJlei1mLmdpdGh1Yi5pby9teW90YXRpYy1yZWZsZXgvPC9tZXRhZGF0YT48dGl0bGUgaWQ9InJlZmxleC10aXRsZSI+UGF0ZWxsYXIgc3RyZXRjaCByZWZsZXg8L3RpdGxlPjxkZXNjIGlkPSJyZWZsZXgtZGVzYyI+QSBtdXNjbGUgc3BpbmRsZSBpbiB0aGUgcXVhZHJpY2VwcyBzZW5kcyBJYSBpbnB1dCB0aHJvdWdoIHRoZSBkb3JzYWwgcm9vdCBnYW5nbGlvbiB0byB0d28gc3BpbmFsIHRhcmdldHMuIFRoZSBleHRlbnNvciBtb3RvciBuZXVyb24gZXhjaXRlcyB0aGUgcXVhZHJpY2VwczsgdGhlIGluaGliaXRvcnkgaW50ZXJuZXVyb24gaW5oaWJpdHMgdGhlIGlwc2lsYXRlcmFsIGZsZXhvciBtb3RvciBuZXVyb24uIFRoZSBoYW1tZXIgYW5kIGxvd2VyIGxlZyBhcmUgaW5kZXBlbmRlbnRseSBtb3ZhYmxlLjwvZGVzYz48ZGVmcz48ZmlsdGVyIGlkPSJwdWxzZUhhbG8iIHg9Ii0xMDAlIiB5PSItMTAwJSIgd2lkdGg9IjMwMCUiIGhlaWdodD0iMzAwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNyIvPjwvZmlsdGVyPjxzdHlsZT4KI3JlZmxleEFuYXRvbXkgLmFuYXRvbXktbGFiZWx7Zm9udC1mYW1pbHk6QXJpYWwsc2Fucy1zZXJpZjtmb250LXdlaWdodDo1MDA7Zm9udC1zaXplOjI3cHg7ZmlsbDojZTNlZGYzO3N0cm9rZTpub25lfSAjcmVmbGV4QW5hdG9teSAuc21hbGx7Zm9udC1zaXplOjIycHg7ZmlsbDojYTRiN2M1fSAjcmVmbGV4QW5hdG9teSAuc2Vuc29yeXtmaWxsOm5vbmU7c3Ryb2tlOiM1NWJmZmY7c3Ryb2tlLXdpZHRoOjd9ICNyZWZsZXhBbmF0b215IC5tb3RvcntmaWxsOm5vbmU7c3Ryb2tlOiM1NWRiYzU7c3Ryb2tlLXdpZHRoOjd9ICNyZWZsZXhBbmF0b215IC5pbmhpYml0b3J5e2ZpbGw6bm9uZTtzdHJva2U6I2JmOTFlYjtzdHJva2Utd2lkdGg6Nn0gI3JlZmxleEFuYXRvbXkgLm11c2NsZS1zdHJpYXRpb257ZmlsbDpub25lO3N0cm9rZTojODc0ZjUwO3N0cm9rZS13aWR0aDoyLjU7b3BhY2l0eTouNTV9ICNyZWZsZXhBbmF0b215IC5sZWFkZXJ7ZmlsbDpub25lO3N0cm9rZTojODI5YmFkO3N0cm9rZS13aWR0aDoyO29wYWNpdHk6Ljh9ICNyZWZsZXhBbmF0b215IC5wdWxzZXtzdHJva2U6I2UzZWRmMztzdHJva2Utd2lkdGg6Mjtwb2ludGVyLWV2ZW50czpub25lfSAjcmVmbGV4QW5hdG9teSAubmV1cm9uLXNvbWF7c3Ryb2tlLXdpZHRoOjM7c3Ryb2tlLWxpbmVqb2luOnJvdW5kfSAjcmVmbGV4QW5hdG9teSAubGFiZWwtc2Vuc3tmaWxsOiM1NWJmZmZ9ICNyZWZsZXhBbmF0b215IC5sYWJlbC1tb3RvcntmaWxsOiM1NWRiYzV9ICNyZWZsZXhBbmF0b215IC5sYWJlbC1pbmh7ZmlsbDojYmY5MWVifQo8L3N0eWxlPjxwYXRoIGlkPSJtdWx0aXBvbGFyLXNoYXBlIiBkPSJNLTM2IC02IEMtMjQgLTYgLTE4IC0xMyAtMjAgLTI0IEwtMjMgLTM4IFEtMjQgLTQ0IC0yMCAtMzkgTC05IC0yNiBRMCAtMTcgMTEgLTI3IEwyMiAtNDAgUTI1IC00NCAyNCAtMzcgTDIxIC0yMiBRMTkgLTEyIDMzIC04IEw0NyAtNCBRNTIgLTIgNDcgMSBMMzMgNiBRMjAgMTEgMjMgMjQgTDI3IDM4IFEyNyA0MyAyMyAzOSBMMTAgMjYgUTAgMTcgLTExIDI2IEwtMjEgNDAgUS0yNCA0NCAtMjQgMzcgTC0yMCAyNCBRLTE4IDExIC0zMSA3IEwtNDUgMyBRLTUxIDEgLTQ2IC0yIFoiLz48Y2xpcFBhdGggaWQ9InF1YWQtY2xpcCI+PHBhdGggZD0iTTIyNCAzOTMgQzI5NyAzMTYgMzg1IDI5MiA0ODcgMjkzIEw2OTAgMjk4IFYzOTggQzU1NyA0MjUgMzY2IDQyMyAyMjQgMzkzWiIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSJoYW0tY2xpcCI+PHBhdGggZD0iTTMwOCA0NjEgQzM4OSA0MjYgNDk5IDQzMCA2OTAgNDM2IFY1MDMgQzU1NSA1MzMgNDI1IDUxOCAzMDggNDgxWiIvPjwvY2xpcFBhdGg+PGZpbHRlciBpZD0icXVhZEdsb3dGaWx0ZXIiIHg9Ii0zMCUiIHk9Ii04MCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjI2MCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjEzIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIxNTM2IiBoZWlnaHQ9IjEwMzAiIGZpbGw9IiMxMTIwMmIiIHJ4PSIxNSIvPgo8ZyBpZD0ibGVnLWFuYXRvbXkiIHN0cm9rZS13aWR0aD0iNCI+PHBhdGggaWQ9InRoaWdoLXNraW4iIGQ9Ik02OTAgMjc4IEM1MzUgMjY0IDM1NiAyNjMgMjUzIDMwMyBDMTkwIDMyNSAxNDYgMzY4IDE1NiA0MzMgQzE2MSA0NjIgMTgzIDQ5MiAyMTEgNTI2IFEyNjkgNTUxIDMzMiA0OTkgQzQzNiA1MDUgNTY0IDUyMiA2OTAgNTA2WiIgZmlsbD0iI2Q5Yjc5ZiIgc3Ryb2tlPSIjOTQ3ZTZmIi8+PGcgaWQ9Imxvd2VyLWxlZyI+PHBhdGggZD0iTTIwNyA0ODggQzIyNiA0NzEgMjk3IDQ2MCAzMzIgNDk5IEMzNDIgNTM3IDM1OSA1NzQgMzY5IDYzNCBDMzgxIDY5NiAzNzYgNzQ5IDM5MyA4MDIgQzM5OCA4MjYgNDIwIDg0NyA0MjIgODY5IEM0MjMgOTAxIDM5NiA5MTQgMzQ5IDkyOSBDMzA5IDk0MyAyODIgOTY1IDIzOSA5NzIgQzE5MiA5ODMgMTM2IDk3OSAxNTYgOTUxIEMxNzQgOTI5IDIxNyA5MjUgMjUxIDg5NCBDMjk2IDg1MyAzMDIgODI2IDI4NCA3NzkgQzI1NiA3MDQgMjM3IDYwOSAyMTEgNTQzIFExOTcgNTA3IDIwNyA0ODhaIiBmaWxsPSIjZDliNzlmIiBzdHJva2U9IiM5NDdlNmYiLz48cGF0aCBpZD0idGliaWEiIGQ9Ik0yNDQgNDgwIEMyNzAgNDYxIDMxMiA0NjUgMzMxIDQ4NiBDMzUwIDUwNyAzMjkgNTM0IDMyMyA1NTggQzMzMCA2NDYgMzQyIDc0MCAzNjUgODMxIEMzNzIgODU5IDM2MCA4NzIgMzM5IDg3MCBDMzE1IDg2OSAzMDcgODUyIDMxMiA4MzAgQzMwOSA3NTYgMjc5IDY1NyAyNTcgNTgzIEMyNDIgNTQ3IDIxNiA1MDYgMjQ0IDQ4MFoiIHN0cm9rZT0iIzk3OGI3NyIgc3Ryb2tlLXdpZHRoPSIzLjUiIGZpbGw9IiNlNWQ5YzIiLz4KIDxwYXRoIGlkPSJmaWJ1bGEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk3OGI3NyIgc3Ryb2tlLXdpZHRoPSIzLjUiIGQ9Ik0zMzggNTU5IEMzNDMgNjQ3IDM2MCA3NTggMzgwIDg0NSIvPgogPC9nPjxwYXRoIGlkPSJmZW11ciIgZD0iTTY4NyAzNTkgQzU3MyAzNTcgNDAyIDM2NSAzMjYgMzg4IEMzMTIgNDAzIDMxNiA0MTggMzA0IDQzOCBDMjg5IDQ2NSAyNTQgNDc0IDIzMCA0NTggQzIwOCA0NDMgMjA2IDQxOSAyMjEgMzk5IEMyNDYgMzY4IDI5MCAzNjEgMzIyIDM2MiBDNDMxIDM0NCA1NzYgMzQzIDY4NyAzNDVaIiBmaWxsPSIjZTVkOWMyIiBzdHJva2U9IiM5NzhiNzciLz4KIDxwYXRoIGlkPSJwYXRlbGxhIiBkPSJNMjAzIDM5NiBDMTgzIDQwNyAxNzggNDIyIDE4MSA0MzIgQzE5MCA0NDUgMjAyIDQzMSAyMTEgNDE0IEMyMTYgNDA0IDIxNCAzOTUgMjAzIDM5NloiIGZpbGw9IiNlNWQ5YzIiIHN0cm9rZT0iIzk3OGI3NyIvPgogPGcgaWQ9InBhdGVsbGFyLXRlbmRvbiI+PHBhdGggaWQ9InRlbmRvbi1vdXRsaW5lIiBkPSJNMTkwIDQ0OSBRMjAyIDQ5NSAyNDMgNTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5Njg2NmQiIHN0cm9rZS13aWR0aD0iMjEiLz48cGF0aCBpZD0idGVuZG9uLWlubmVyIiBkPSJNMTkwIDQ0OSBRMjAyIDQ5NSAyNDMgNTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNGQwYWMiIHN0cm9rZS13aWR0aD0iMTUiLz48L2c+PHBhdGggaWQ9InF1YWQtYXR0YWNobWVudCIgZD0iTTIwMyA0MTAgUTIxMyA0MDEgMjI0IDM5MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTRkMGFjIiBzdHJva2Utd2lkdGg9IjEyIi8+PGcgaWQ9InF1YWRyaWNlcHMiPgogPHBhdGggaWQ9InF1YWQtZ2xvdyIgZD0iTTIyNCAzOTMgQzI5NyAzMTYgMzg1IDI5MiA0ODcgMjkzIEw2OTAgMjk4IFYzOTggQzU1NyA0MjUgMzY2IDQyMyAyMjQgMzkzWiIgZmlsbD0iI2ZmYWQ4NiIgc3Ryb2tlPSIjZmZhZDg2IiBzdHJva2Utd2lkdGg9IjI0IiBmaWx0ZXI9InVybCgjcXVhZEdsb3dGaWx0ZXIpIiBvcGFjaXR5PSIwIiBwb2ludGVyLWV2ZW50cz0ibm9uZSIvPjxwYXRoIGlkPSJxdWFkcmljZXBzLWJlbGx5IiBmaWxsPSIjYjk2ODY2IiBzdHJva2U9IiM3NzRiNGMiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTIyNCAzOTMgQzI5NyAzMTYgMzg1IDI5MiA0ODcgMjkzIEw2OTAgMjk4IFYzOTggQzU1NyA0MjUgMzY2IDQyMyAyMjQgMzkzWiIvPjxwYXRoIGlkPSJxdWFkLWdsb3ctcmltIiBkPSJNMjI0IDM5MyBDMjk3IDMxNiAzODUgMjkyIDQ4NyAyOTMgTDY5MCAyOTggVjM5OCBDNTU3IDQyNSAzNjYgNDIzIDIyNCAzOTNaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmJjOTQiIHN0cm9rZS13aWR0aD0iOCIgb3BhY2l0eT0iMCIgcG9pbnRlci1ldmVudHM9Im5vbmUiLz4KIDxnIGNsaXAtcGF0aD0idXJsKCNxdWFkLWNsaXApIiBjbGFzcz0ibXVzY2xlLXN0cmlhdGlvbiI+CiA8cGF0aCBkPSJNMjM0IDM5MSBRMzU0IDI5OCA2OTAgMzA5IE0yNDAgMzkxIFEzODUgMzEyIDY5MCAzMjEgTTI0MiAzOTMgUTM5MyAzMzMgNjkwIDMzNCBNMjQ1IDM5NCBRNDA3IDM1NSA2OTAgMzUwIE0yNTAgMzk2IFE0MjcgMzczIDY5MCAzNjcgTTI2NCAzOTggUTQ1MyAzOTcgNjkwIDM4MiBNMjgwIDQwMCBRNDgwIDQxNiA2OTAgMzkyIi8+CiA8L2c+PC9nPgogPGcgaWQ9ImhhbXN0cmluZ3MiPgogPHBhdGggaWQ9ImhhbXN0cmluZ3MtYmVsbHkiIGZpbGw9IiNhMDVlNjIiIHN0cm9rZT0iIzc3NGI0YyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMzA4IDQ2MSBDMzg5IDQyNiA0OTkgNDMwIDY5MCA0MzYgVjUwMyBDNTU1IDUzMyA0MjUgNTE4IDMwOCA0ODFaIi8+CiA8ZyBjbGlwLXBhdGg9InVybCgjaGFtLWNsaXApIiBjbGFzcz0ibXVzY2xlLXN0cmlhdGlvbiI+PHBhdGggZD0iTTMxMCA0NjggUTQzNiA0MzcgNjkwIDQ0NiBNMzE0IDQ3MiBRNDYzIDQ0NyA2OTAgNDU2IE0zMTUgNDc0IFE0NzQgNDcwIDY5MCA0NzIgTTMxNSA0NzcgUTQ2NSA0OTIgNjkwIDQ4OCBNMzIwIDQ4MCBRNDkxIDUxNiA2OTAgNDk5Ii8+PC9nPgogPC9nPgo8L2c+PGcgaWQ9Im11c2NsZS1zcGluZGxlIiBzdHJva2U9IiM1NWJmZmYiIHN0cm9rZS13aWR0aD0iMy4zIj4KIDxwYXRoIGZpbGw9IiMyOTRmNjgiIGQ9Ik0zNDIgMzYyIEMzNzIgMzQzIDM5NCAzMjkgNDE5IDMzMyBDNDUxIDMzMyA0NzAgMzQ2IDQ5NiAzNTggQzQ3MyAzNzAgNDQ5IDM4NiA0MjAgMzg2IEMzOTAgMzg0IDM2MyAzNzQgMzQyIDM2MloiLz4KIDxwYXRoIGZpbGw9IiNlNWQ5YzIiIHN0cm9rZT0iIzhhYWViZCIgc3Ryb2tlLXdpZHRoPSIyLjUiIGQ9Ik0zNTAgMzYyIFE0MjAgMzUyIDQ4NyAzNTggUTQyMiAzNzAgMzUwIDM2MloiLz4KIDxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0zNzMgMzYyIFEzODIgMzM1IDM5MCAzNTggVDQwNiAzNjEgVDQyMiAzNjAgVDQzOCAzNjAgVDQ1NCAzNTkgVDQ2NyAzNjAiLz4KIDxwYXRoIGZpbGw9IiM4YmM2ZGIiIGQ9Ik0zNDIgMzYyIFEzNDYgMzUzIDM2MSAzNTYgUTM3OSAzNjEgMzYxIDM2NiBRMzQ2IDM3MCAzNDIgMzYyWiBNNDk3IDM1OCBRNDkzIDM1MCA0ODEgMzUyIFE0NjIgMzU3IDQ4MCAzNjIgUTQ5MyAzNjYgNDk3IDM1OFoiLz4KPC9nPgo8ZyBpZD0ic3BpbmFsLWNvcmQiIHN0cm9rZT0iIzhkOWRhOCIgc3Ryb2tlLXdpZHRoPSI0LjUiPgogPHBhdGggaWQ9IndoaXRlLW1hdHRlciIgZmlsbD0iI2QwZDdkNCIgZD0iTTEyODEgMjM2IEMxMjc3IDE5OSAxMjE5IDE5NyAxMTc3IDIxMyBDMTA4NiAyNDQgMTA0MiAzMjUgMTA0NSA0MTMgQzEwNDYgNTA3IDEwOTcgNTkyIDExODAgNjE3IEMxMjMzIDYzMyAxMjY3IDYyMCAxMjgxIDU4NyBDMTI5MSA2MjIgMTMyOSA2MzIgMTM3OCA2MjEgQzE0NjAgNTk4IDE1MDggNTE4IDE1MTIgNDI1IEMxNTE3IDMzNSAxNDcxIDI1MSAxMzkxIDIxOSBDMTM0MSAxOTkgMTI5MCAyMDMgMTI4MSAyMzZaIi8+CiA8cGF0aCBpZD0iZ3JheS1tYXR0ZXIiIGZpbGw9IiM4ZTlkYTUiIHN0cm9rZT0iIzcxODI4ZCIgc3Ryb2tlLXdpZHRoPSIzLjUiIGQ9Ik0xMjgxIDM1NiBDMTI0NyAzNTcgMTIyMCAzMDggMTIwNCAyODAgQzExODMgMjQ2IDExNTIgMjYwIDExNTMgMjk4IEMxMTU0IDMzMiAxMTc5IDM2NSAxMTU5IDM5MCBDMTEzNSA0MjIgMTA4MiA0NDggMTA4MyA0OTEgQzEwODIgNTMyIDExMjcgNTYyIDExNjggNTUxIEMxMjE2IDUzNyAxMjM5IDUxMiAxMjU3IDU1MSBDMTI2NiA1NjkgMTI3MiA1NjAgMTI4MSA1NDEgQzEyOTcgNTE5IDEzMTAgNTM3IDEzMzUgNTU1IEMxMzgzIDU4NiAxNDM1IDU2NSAxNDUxIDUxOSBDMTQ3MCA0NjkgMTQyNCA0MzEgMTM5NSA0MDIgQzEzNzAgMzc1IDEzOTcgMzMxIDE0MDcgMzAyIEMxNDE5IDI2NyAxMzg2IDI0NyAxMzYzIDI3NSBDMTMzOCAzMDYgMTMxNiAzNTYgMTI4MSAzNTZaIi8+CjwvZz4KPGcgaWQ9InNlbnNvcnktY2lyY3VpdCI+PHBhdGggaWQ9IklhLXBhdGgiIGNsYXNzPSJzZW5zb3J5IiBkPSJNNDE3IDM0NSBDNDIwIDIyMSA1MjQgMTQ1IDYzMiAxMTYgQzc0MCA4NiA4NTMgMTA0IDkyNCAxNzQgUTk2MiAyMjMgMTAwOCAyNjAgQzEwNTIgMjk0IDExMDcgMjg4IDExNDggMzEyIi8+PHBhdGggaWQ9IklhLXRvLXF1YWQiIGNsYXNzPSJzZW5zb3J5IiBkPSJNMTE0OCAzMTIgQzExODEgMzQwIDExODIgMzk0IDExNTAgNDQwIi8+PHBhdGggaWQ9IklhLXRvLWluIiBjbGFzcz0ic2Vuc29yeSIgZD0iTTExNDggMzEyIEMxMTgyIDMzOCAxMjA5IDM0MSAxMjIyIDM2OCIvPjxnIGlkPSJkb3JzYWwtcm9vdC1nYW5nbGlvbiI+PHBhdGggZD0iTTk1MiAyMDcgQzk3OCAxODggMTAxOCAxODggMTAzOSAyMDggQzEwNTggMjI3IDEwNjcgMjY0IDEwNTMgMjgyIEMxMDMxIDI5OCA5ODcgMzAxIDk3MSAyNzggQzk1NSAyNTggOTQ5IDIzMSA5NTIgMjA3WiIgZmlsbD0iIzI5NGY2OCIgc3Ryb2tlPSIjNTViZmZmIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBjbGFzcz0ic2Vuc29yeSIgZD0iTTk1MiAyMDcgUTk3NSAyNDAgMTAwOCAyNjAgUTEwMzAgMjc1IDEwNTYgMjgyIE0xMDA4IDI2MCBMMTAyMSAyMzEiLz48Y2lyY2xlIGN4PSIxMDIyIiBjeT0iMjIwIiByPSIxMiIgZmlsbD0iIzU1YmZmZiIgc3Ryb2tlPSIjMjM0ODVkIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PGNpcmNsZSBpZD0iSWEtcXVhZC10ZXJtaW5hbCIgY3g9IjExNTAiIGN5PSI0NDAiIHI9IjgiIGZpbGw9IiM1NWJmZmYiLz48Y2lyY2xlIGlkPSJJYS1pbi10ZXJtaW5hbCIgY3g9IjEyMjIiIGN5PSIzNjgiIHI9IjgiIGZpbGw9IiM1NWJmZmYiLz48L2c+PGcgaWQ9Im1vdG9yLWNpcmN1aXQiPjxwYXRoIGlkPSJxdWFkLWF4b24iIGNsYXNzPSJtb3RvciIgZD0iTTExMTAgNDg2IEMxMDcwIDUxMiAxMDMyIDUzNSA5ODQgNTIzIEM5NTAgNTE0IDkxNiA0OTUgODc1IDQ3MSBDODE5IDQzNCA3NzIgMzc0IDY5OSAzNjMgUTY1MiAzNTYgNjAwIDM2MCIvPjxwYXRoIGlkPSJoYW0tYXhvbiIgY2xhc3M9Im1vdG9yIiBkPSJNMTE4NCA1MjkgQzExNDcgNTQ4IDExMjIgNTc2IDEwODEgNTkwIEMxMDA1IDYxNiA5NDMgNTk0IDg4NyA1NzAgQzgwMSA1MzQgNzUzIDQ5MyA2OTAgNDc4IFE2NDggNDcxIDU5OCA0NzUiLz48ZyBpZD0icXVhZC1ubWoiIGNsYXNzPSJtb3RvciIgc3Ryb2tlLXdpZHRoPSI1Ij48cGF0aCBkPSJNNjAwIDM2MCBRNTY1IDM0OSA1NDEgMzE4IE02MDAgMzYwIFE1NjMgMzQ2IDUxNyAzNDQgTTYwMCAzNjAgUTU2NCAzNjUgNTIyIDM2OCBNNjAwIDM2MCBRNTc0IDM3MyA1NDQgMzk0Ii8+PGcgZmlsbD0iIzU1ZGJjNSIgc3Ryb2tlPSIjMjQ1YzU5IiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjU0MSIgY3k9IjMxOCIgcj0iNyIvPjxjaXJjbGUgY3g9IjUxNyIgY3k9IjM0NCIgcj0iNyIvPjxjaXJjbGUgY3g9IjUyMiIgY3k9IjM2OCIgcj0iNyIvPjxjaXJjbGUgY3g9IjU0NCIgY3k9IjM5NCIgcj0iNyIvPjwvZz48L2c+PGcgaWQ9ImhhbS1ubWoiIGNsYXNzPSJtb3RvciIgc3Ryb2tlLXdpZHRoPSI1Ij48cGF0aCBkPSJNNTk4IDQ3NSBRNTY3IDQ2MyA1NDUgNDUxIE01OTggNDc1IFE1NjYgNDc1IDUwOCA0NzMgTTU5OCA0NzUgUTU1OSA0NzggNTIzIDQ5NiIvPjxnIGZpbGw9IiM1NWRiYzUiIHN0cm9rZT0iIzI0NWM1OSIgc3Ryb2tlLXdpZHRoPSIyIj48Y2lyY2xlIGN4PSI1NDUiIGN5PSI0NTEiIHI9IjciLz48Y2lyY2xlIGN4PSI1MDgiIGN5PSI0NzMiIHI9IjciLz48Y2lyY2xlIGN4PSI1MjMiIGN5PSI0OTYiIHI9IjciLz48L2c+PC9nPjwvZz48ZyBpZD0iaW5oaWJpdG9yeS1icmFuY2giPjxwYXRoIGlkPSJpbi1heG9uIiBjbGFzcz0iaW5oaWJpdG9yeSIgZD0iTTEyNDcgNDA5IEMxMjgwIDQzMSAxMjcxIDQ2NiAxMjM4IDQ4OSIvPjxwYXRoIGlkPSJpbmhpYml0b3J5LXRlcm1pbmFsIiBkPSJNMTIyOCA0ODUgTDEyNDggNDk1IiBzdHJva2U9IiNiZjkxZWIiIHN0cm9rZS13aWR0aD0iOSIgZmlsbD0ibm9uZSIvPjwvZz48ZyBpZD0ic29tYXRhIj48ZyBpZD0icXVhZC1zb21hIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTUwIDQ4MCkgcm90YXRlKC0zKSI+PHVzZSB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgaHJlZj0iI211bHRpcG9sYXItc2hhcGUiIHhsaW5rOmhyZWY9IiNtdWx0aXBvbGFyLXNoYXBlIiBmaWxsPSIjNTVkYmM1IiBzdHJva2U9IiMyODdjNzUiIGNsYXNzPSJuZXVyb24tc29tYSIvPjxjaXJjbGUgcj0iOCIgZmlsbD0iIzI0NWM1OSIvPjwvZz48ZyBpZD0iaGFtLXNvbWEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyMjYgNTI4KSByb3RhdGUoLTgpIj48dXNlIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBocmVmPSIjbXVsdGlwb2xhci1zaGFwZSIgeGxpbms6aHJlZj0iI211bHRpcG9sYXItc2hhcGUiIGZpbGw9IiM1NWRiYzUiIHN0cm9rZT0iIzI4N2M3NSIgY2xhc3M9Im5ldXJvbi1zb21hIi8+PGNpcmNsZSByPSI4IiBmaWxsPSIjMjQ1YzU5Ii8+PC9nPjxnIGlkPSJpbi1zb21hIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjI1IDM5OCkgc2NhbGUoLjcyKSI+PHVzZSB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgaHJlZj0iI211bHRpcG9sYXItc2hhcGUiIHhsaW5rOmhyZWY9IiNtdWx0aXBvbGFyLXNoYXBlIiBmaWxsPSIjYmY5MWViIiBzdHJva2U9IiM3NjU3OWQiIGNsYXNzPSJuZXVyb24tc29tYSIvPjxjaXJjbGUgcj0iOCIgZmlsbD0iIzc2NTc5ZCIvPjwvZz48L2c+PGcgaWQ9ImhhbW1lciIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDUyIDY1NykiIHN0cm9rZT0iIzcyODQ4ZiIgc3Ryb2tlLXdpZHRoPSI0Ij48cGF0aCBmaWxsPSIjYTdiM2JjIiBkPSJNMTAwIDQ5OCBMNjggNjU4IFE2MyA2NzEgNTQgNjY4IFE0NSA2NjQgNDkgNjUyIEw4MSA0OTRaIi8+PHJlY3QgeD0iNjEiIHk9IjQ2NCIgd2lkdGg9Ijk4IiBoZWlnaHQ9IjU3IiByeD0iMTQiIGZpbGw9IiM1MTZkODIiIHN0cm9rZT0iIzgyOWJhZCIvPjwvZz4KPHBhdGggaWQ9InRhcC1pbmRpY2F0b3IiIGQ9Ik0xNjkgNDY1IEwxODEgNDc0IE0xNjYgNDg3IEwxNzkgNDg3IE0xNzIgNTA5IEwxODQgNTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGM4NzkiIHN0cm9rZS13aWR0aD0iNSIgb3BhY2l0eT0iMCIvPjxnIGlkPSJyZWZsZXgtcHVsc2VzIi8+PGcgaWQ9InJlZmxleC1sYWJlbHMiIGNsYXNzPSJhbmF0b215LWxhYmVsIj48dGV4dCB4PSI0ODAiIHk9IjI1MyIgZGF0YS1lbj0iUXVhZHJpY2VwcyIgZGF0YS1lcz0iQ3XDoWRyaWNlcHMiPlF1YWRyaWNlcHM8L3RleHQ+PHBhdGggY2xhc3M9ImxlYWRlciIgZD0iTTU1MCAyNjAgTDU1MCAyOTQiLz48dGV4dCB4PSI0MjUiIHk9IjU2MyIgZGF0YS1lbj0iSGFtc3RyaW5ncyIgZGF0YS1lcz0iSXNxdWlvdGliaWFsZXMiPkhhbXN0cmluZ3M8L3RleHQ+PHBhdGggY2xhc3M9ImxlYWRlciIgZD0iTTQ5MCA1NDEgTDQ5MCA1MTgiLz48dGV4dCB4PSIyOTAiIHk9IjE4NSIgY2xhc3M9ImxhYmVsLXNlbnMiIGRhdGEtZW49Ik11c2NsZSBzcGluZGxlIiBkYXRhLWVzPSJIdXNvIG11c2N1bGFyIj5NdXNjbGUgc3BpbmRsZTwvdGV4dD48cGF0aCBjbGFzcz0ibGVhZGVyIiBkPSJNMzcxIDE5OSBMMzg5IDMzMCIvPjx0ZXh0IHg9IjYzMCIgeT0iNzgiIGNsYXNzPSJsYWJlbC1zZW5zIiBkYXRhLWVuPSJJYSBhZmZlcmVudCIgZGF0YS1lcz0iQWZlcmVudGUgSWEiPklhIGFmZmVyZW50PC90ZXh0Pjx0ZXh0IHg9Ijg3MSIgeT0iMjA1IiBjbGFzcz0ic21hbGwiIGRhdGEtZW49IkRSRyIgZGF0YS1lcz0iR1JEIj5EUkc8L3RleHQ+PHBhdGggY2xhc3M9ImxlYWRlciIgZD0iTTkyNSAyMTAgTDk1MCAyMjAiLz48dGV4dCB4PSIxMjQ3IiB5PSIxODEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRhdGEtZW49IlNwaW5hbCBjb3JkIiBkYXRhLWVzPSJNw6lkdWxhIGVzcGluYWwiPlNwaW5hbCBjb3JkPC90ZXh0Pjx0ZXh0IHg9IjE0NzAiIHk9IjI3OSIgdGV4dC1hbmNob3I9ImVuZCIgc3R5bGU9ImZpbGw6IzI2Mzc0NTtmb250LXNpemU6MzFweDtmb250LXdlaWdodDo3MDA7cGFpbnQtb3JkZXI6c3Ryb2tlO3N0cm9rZTojZDBkN2Q0O3N0cm9rZS13aWR0aDo0cHgiIGRhdGEtZW49IkRvcnNhbCIgZGF0YS1lcz0iRG9yc2FsIj5Eb3JzYWw8L3RleHQ+PHRleHQgeD0iMTQ3MCIgeT0iNTY4IiB0ZXh0LWFuY2hvcj0iZW5kIiBzdHlsZT0iZmlsbDojMjYzNzQ1O2ZvbnQtc2l6ZTozMXB4O2ZvbnQtd2VpZ2h0OjcwMDtwYWludC1vcmRlcjpzdHJva2U7c3Ryb2tlOiNkMGQ3ZDQ7c3Ryb2tlLXdpZHRoOjRweCIgZGF0YS1lbj0iVmVudHJhbCIgZGF0YS1lcz0iVmVudHJhbCI+VmVudHJhbDwvdGV4dD48cGF0aCBjbGFzcz0ibGVhZGVyIiBkPSJNMTI1MCAzODkgTDEzMTAgMzcwIi8+PHRleHQgeD0iMTMyMCIgeT0iMzc2IiBzdHlsZT0iZmlsbDojNDMyODVlO2ZvbnQtc2l6ZTozMnB4O2ZvbnQtd2VpZ2h0OjcwMDtwYWludC1vcmRlcjpzdHJva2U7c3Ryb2tlOiNiNWJmYzE7c3Ryb2tlLXdpZHRoOjRweCIgZGF0YS1lbj0iSU4iIGRhdGEtZXM9IklOIj5JTjwvdGV4dD48cGF0aCBjbGFzcz0ibGVhZGVyIiBkPSJNMTExNiA0NTUgTDEwNjggNDI4IEwxMDA2IDQyOCIvPjx0ZXh0IHg9IjEwMDEiIHk9IjQxNyIgdGV4dC1hbmNob3I9ImVuZCIgY2xhc3M9ImxhYmVsLW1vdG9yIiBkYXRhLWVuPSLOsS1NTiBleHRlbnNvciIgZGF0YS1lcz0izrEtTU4gZXh0ZW5zb3IiPs6xLU1OIGV4dGVuc29yPC90ZXh0PjxwYXRoIGNsYXNzPSJsZWFkZXIiIGQ9Ik0xMjU4IDU1NiBMMTMyMCA2NDEiLz48dGV4dCB4PSIxNDgwIiB5PSI2NzAiIHRleHQtYW5jaG9yPSJlbmQiIGNsYXNzPSJsYWJlbC1tb3RvciIgZGF0YS1lbj0izrEtTU4gZmxleG9yIiBkYXRhLWVzPSLOsS1NTiBmbGV4b3IiPs6xLU1OIGZsZXhvcjwvdGV4dD48dGV4dCB4PSIyNSIgeT0iMzYzIiBjbGFzcz0ic21hbGwiIGRhdGEtZW49IlBhdGVsbGFyIHRlbmRvbiIgZGF0YS1lcz0iVGVuZMOzbiByb3R1bGlhbm8iPlBhdGVsbGFyIHRlbmRvbjwvdGV4dD48cGF0aCBjbGFzcz0ibGVhZGVyIiBkPSJNMTQ1IDM3NSBMMTg1IDQ1MCIvPjxnIGlkPSJhbmF0b215LWxlZ2VuZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA2MCA3OTApIj48cmVjdCB4PSItMjMiIHk9Ii0yOCIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSIxNDAiIHJ4PSIxMyIgZmlsbD0iIzE3MjYzMyIgc3Ryb2tlPSIjNDg2MDcyIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0wIDAgSDM2IiBzdHJva2U9IiM1NWJmZmYiIHN0cm9rZS13aWR0aD0iNyIvPjx0ZXh0IHg9IjUyIiB5PSI5IiBjbGFzcz0ic21hbGwiIGRhdGEtZW49IklhIHNlbnNvcnkgaW5wdXQiIGRhdGEtZXM9IkVudHJhZGEgc2Vuc29yaWFsIElhIj5JYSBzZW5zb3J5IGlucHV0PC90ZXh0PjxwYXRoIGQ9Ik0wIDQ2IEgzNiIgc3Ryb2tlPSIjNTVkYmM1IiBzdHJva2Utd2lkdGg9IjciLz48dGV4dCB4PSI1MiIgeT0iNTUiIGNsYXNzPSJzbWFsbCIgZGF0YS1lbj0iTW90b3Igb3V0cHV0IiBkYXRhLWVzPSJTYWxpZGEgbW90b3JhIj5Nb3RvciBvdXRwdXQ8L3RleHQ+PHBhdGggZD0iTTAgOTIgSDM2IiBzdHJva2U9IiNiZjkxZWIiIHN0cm9rZS13aWR0aD0iNyIvPjxwYXRoIGQ9Ik0zNiA4MiBWMTAyIiBzdHJva2U9IiNiZjkxZWIiIHN0cm9rZS13aWR0aD0iNiIvPjx0ZXh0IHg9IjUyIiB5PSIxMDEiIGNsYXNzPSJzbWFsbCIgZGF0YS1lbj0iUmVjaXByb2NhbCBpbmhpYml0aW9uIiBkYXRhLWVzPSJJbmhpYmljacOzbiByZWPDrXByb2NhIj5SZWNpcHJvY2FsIGluaGliaXRpb248L3RleHQ+PC9nPjx0ZXh0IGlkPSJyZWZsZXgtYW5nbGUiIHg9IjU3MCIgeT0iODU0IiBjbGFzcz0ibGFiZWwtbW90b3IiPjAuMMKwPC90ZXh0Pjx0ZXh0IHg9IjU3MCIgeT0iODkwIiBjbGFzcz0ic21hbGwiIGRhdGEtZW49IlJlbGF0aXZlIGtuZWUgZXh0ZW5zaW9uIiBkYXRhLWVzPSJFeHRlbnNpw7NuIHJlbGF0aXZhIGRlIHJvZGlsbGEiPlJlbGF0aXZlIGtuZWUgZXh0ZW5zaW9uPC90ZXh0PjwvZz48L3N2Zz4K" alt="Anatomical schematic of the patellar reflex: quadriceps, hamstrings, muscle spindle, Ia afferent and spinal motor circuitry" loading="lazy" decoding="async">
           </figure>
           <div class="description">
-            <p>Explore the electrical properties of excitable cells through interactive, biophysically based simulations of neuronal action potentials and synaptic integration. Investigate ionic currents, neuronal excitability, refractory periods, and excitatory and inhibitory synaptic mechanisms.</p>
-            <div class="meta">Interactive simulations · Electrophysiology · English / Spanish</div>
-            <a class="resource-link" href="electrophysiology_V_lab.html">Explore the virtual lab →</a>
+            <p>Explore the patellar stretch reflex from muscle spindle activation to spinal integration, reciprocal inhibition, muscle contraction and knee extension. Adjust tendon-tap intensity and duration, and follow synchronized neuronal recordings and animated anatomy in real time or slow motion.</p>
+            <div class="meta">Interactive simulation · Integrative neurophysiology · English / Spanish · Live recordings</div>
+            <a class="resource-link" href="https://jramirez-f.github.io/myotatic-reflex/" target="_blank" rel="noopener noreferrer">Open simulator →</a>
           </div>
         </div>
       </article>
@@ -212,6 +257,18 @@
   <p class="closing-note">More resources will be added progressively. Resources will continue to be expanded with new simulations, visualizations, and teaching materials.</p>
 </main>
 <footer>© <span id="year"></span> Jorge Ramirez-Franco — All rights reserved</footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const toggle=document.getElementById('menu-toggle');
+  const nav=document.getElementById('primary-navigation');
+  function closeMenu(){nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false')}
+  toggle.addEventListener('click',()=>{
+    const open=nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded',String(open));
+  });
+  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu()});
+  window.addEventListener('resize',()=>{if(window.innerWidth>960)closeMenu()});
+</script>
 </body>
 </html>
