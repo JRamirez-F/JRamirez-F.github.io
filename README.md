@@ -30,7 +30,7 @@ A growing collection of browser-based simulators and scientific visualizations d
 | :--- | :--- | :--- |
 | **Cutaneous Sensory Receptors** — mechanoreception, thermoreception and sensory encoding | [Launch simulator](https://jramirez-f.github.io/cutaneous-sensory-receptors/) | [Repository](https://github.com/JRamirez-F/cutaneous-sensory-receptors) |
 | **Neuronal Action Potential** — ionic currents, membrane excitability, refractory periods and repetitive firing | [Virtual lab](https://jramirez-f.github.io/electrophysiology_V_lab.html) | [Repository](https://github.com/JRamirez-F/neuronal-action-potential) |
-| **Synaptic Integration** — excitatory and inhibitory synaptic inputs, spatial and temporal summation | [Virtual lab](https://jramirez-f.github.io/electrophysiology_V_lab.html) | — |
+| **Synaptic Integration** — excitatory and inhibitory synaptic inputs, spatial and temporal summation | [Virtual lab](https://jramirez-f.github.io/electrophysiology_V_lab.html) | [Repository](https://github.com/JRamirez-F/synaptic-integration) |
 
 [![Education resources](https://img.shields.io/badge/Explore_all_educational_resources-286B60?style=for-the-badge)](https://jramirez-f.github.io/education.html)
 
