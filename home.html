@@ -39,7 +39,9 @@
     .container{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
     .hero{position:relative}
     .hero-visual{background:linear-gradient(120deg,#0b131d,#111f2b);overflow:hidden;border-bottom:1px solid var(--line)}
+    .hero-visual picture{display:block}
     .hero-visual img{display:block;width:100%;height:auto;max-height:90vh;object-fit:contain;object-position:center;background:#080e15}
+    @media(min-width:1024px){.hero-visual img{max-height:none}}
     .hero-intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(210px,.55fr);gap:36px;align-items:end;padding-top:62px;padding-bottom:80px}
     .eyebrow,.section-kicker,.section-number,.news-top,.mini-label{font:500 11px 'Roboto Mono',monospace;letter-spacing:.17em;text-transform:uppercase}
     .eyebrow,.section-kicker{color:var(--mint)}
@@ -89,11 +91,11 @@
     .archive-item time{color:var(--mint);font:500 11px 'Roboto Mono',monospace;letter-spacing:.1em}
     .archive-item p{color:#c2d4de;font-size:14px;line-height:1.8;margin:7px 0 0}
     .archive-item a{color:var(--mint)}
-    .education-panel{border:1px solid rgba(145,243,199,.3);border-radius:var(--radius);background:radial-gradient(circle at 92% 42%,rgba(28,118,105,.21),transparent 40%),linear-gradient(120deg,#182b38,#11212d);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:32px;align-items:center;padding:clamp(26px,5vw,56px)}
+    .education-panel{border:1px solid rgba(145,243,199,.3);border-radius:var(--radius);background:radial-gradient(circle at 92% 42%,rgba(28,118,105,.21),transparent 40%),linear-gradient(120deg,#182b38,#11212d);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,36px);align-items:center;padding:clamp(26px,5vw,56px)}
     .education-panel h2{font-size:clamp(1.85rem,3vw,3rem);line-height:1.17;letter-spacing:-.032em;margin:12px 0 18px}
     .education-panel p{max-width:560px;font-size:15px;color:#c3d7df;line-height:1.8}
-    .signal-art{border:1px solid rgba(145,243,199,.22);border-radius:14px;background:rgba(4,15,24,.35);padding:18px;min-height:170px;display:grid;place-items:center}
-    .signal-art svg{width:100%;max-width:340px;height:auto}
+    .signal-art{margin:0;min-width:0;display:grid;place-items:center}
+    .signal-art img{display:block;width:100%;max-width:480px;height:auto;object-fit:contain}
     .team-card{border:1px solid var(--line);border-radius:var(--radius);background:#14232f;padding:32px;max-width:750px}
     .team-card p{color:var(--muted);margin-bottom:0}
     .contact-grid{display:grid;grid-template-columns:minmax(240px,.75fr) minmax(0,1.25fr);gap:28px;align-items:stretch}
@@ -138,7 +140,7 @@
       .news-grid{grid-template-columns:1fr}
       .news-card{min-height:0}
       .education-panel{grid-template-columns:1fr}
-      .signal-art{min-height:150px}
+      .signal-art{width:100%}
       .contact-grid{grid-template-columns:1fr}
       .map-card{min-height:270px}.map-card iframe{min-height:270px}
     }
@@ -178,7 +180,10 @@
 <main id="main-content">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-visual">
-      <img src="images/Full_brain.jpg" alt="Full-brain scientific visualization" fetchpriority="high" decoding="async">
+      <picture>
+        <source media="(min-width: 1024px)" srcset="images/Full_brain_desktop.webp" type="image/webp">
+        <img src="images/Full_brain.jpg" alt="Full-brain scientific visualization" fetchpriority="high" decoding="async">
+      </picture>
     </div>
     <div class="container hero-intro">
       <div>
@@ -310,14 +315,9 @@
           <p>A growing collection of educational resources, interactive simulations, and visual explanations designed to make neuronal and sensory physiology more intuitive.</p>
           <a class="action-link primary" href="education.html">Explore Education <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="signal-art" aria-hidden="true">
-          <svg viewBox="0 0 320 166" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs><linearGradient id="pulse" x1="0" y1="0" x2="320" y2="0"><stop stop-color="#91f3c7"/><stop offset="1" stop-color="#8dcfff"/></linearGradient></defs>
-            <path d="M12 30H308M12 62H308M12 94H308M12 126H308" stroke="#3c6775" opacity=".24" stroke-dasharray="3 8"/>
-            <path d="M12 96H50L62 93L73 20L86 145L99 96H145L155 91L166 34L180 135L194 96H238L247 93L259 45L272 125L286 96H308" stroke="url(#pulse)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="73" cy="20" r="4" fill="#91f3c7"/><circle cx="166" cy="34" r="4" fill="#91f3c7"/><circle cx="259" cy="45" r="4" fill="#8dcfff"/>
-          </svg>
-        </div>
+        <figure class="signal-art">
+          <img src="images/education_oscilloscope.svg" width="1456" height="720" loading="lazy" decoding="async" alt="Illustrated oscilloscope displaying a train of neuronal action potentials">
+        </figure>
       </div>
     </div>
   </section>
