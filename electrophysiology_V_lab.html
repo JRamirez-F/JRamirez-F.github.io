@@ -149,7 +149,7 @@
 .lab-grid{align-items:stretch}.lab-card{transition:border-color .2s,box-shadow .2s}.lab-card:hover{border-color:rgba(141,207,255,.42);box-shadow:0 12px 30px #0003}
 .lab-content h3{min-height:2.46em}.lab-content p{min-height:5.25em}.lab-topics{margin-bottom:24px}
 .preview-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-12px 0 15px;color:var(--faint);font-size:12px}
-.preview-toggle{background:#14222e;border:1px solid var(--line);border-radius:8px;color:var(--muted);padding:7px 12px;font:500 12px Roboto,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.preview-toggle{background:#14222e;border:1px solid var(--line);border-radius:8px;color:var(--muted);width:40px;height:40px;display:inline-grid;place-items:center;padding:0;flex:0 0 40px;cursor:pointer}.preview-toggle svg{display:block}.preview-toggle .play-icon{display:none}.preview-toggle[aria-pressed="true"] .pause-icon{display:none}.preview-toggle[aria-pressed="true"] .play-icon{display:block}.preview-toggle:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.preview-toggle:disabled{opacity:.5;cursor:default}
 .preview-toggle:hover{border-color:var(--cyan);color:var(--ink)}
 .planned-label{font-size:13px;font-weight:600;color:var(--muted);padding:11px 0}
 body.previews-static .animated-scope .acquire{animation:none!important;transform:none!important}
@@ -177,7 +177,7 @@ body.previews-static .animated-scope .interval{animation:none!important;opacity:
 </div>
 </header>
 <main id="main-content"><section aria-labelledby="lab-title" class="lab-hero container"><div class="breadcrumb"><a href="education.html">Education</a> <span aria-hidden="true"> / </span> Electrophysiology Virtual Lab</div><p class="eyebrow">Interactive physiology · Virtual experiments</p><h1 id="lab-title">Electrophysiology <span class="gradient-text">Virtual Lab</span></h1><p class="hero-summary">Explore the electrical properties of excitable cells through interactive, biophysically based simulations. Manipulate physiological parameters, record membrane potentials, and connect cellular mechanisms with electrophysiological responses and activity-dependent plasticity.</p><p class="lab-meta">Browser-based · No installation · Educational and research-oriented simulations</p></section>
-<section aria-labelledby="modules-title" class="lab-section container"><div class="section-head"><div><p class="section-kicker">Virtual experiments</p><h2 id="modules-title">Explore the simulators.</h2></div><p class="section-note">Choose a module to start an experiment.</p></div><div class="preview-controls"><span>Illustrative recordings · not live simulations</span><button aria-pressed="false" class="preview-toggle" id="preview-toggle" type="button">Pause previews</button></div><div class="lab-grid">
+<section aria-labelledby="modules-title" class="lab-section container"><div class="section-head"><div><p class="section-kicker">Virtual experiments</p><h2 id="modules-title">Explore the simulators.</h2></div><button aria-label="Pause previews" title="Pause previews" aria-pressed="false" class="preview-toggle" id="preview-toggle" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="pause-icon" d="M8 5h3v14H8z M14 5h3v14h-3z" fill="currentColor"/><path class="play-icon" d="M8 5v14l12-7z" fill="currentColor"/></svg></button></div><div class="lab-grid">
 <article aria-labelledby="ap-title" class="lab-card"><figure class="lab-preview"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="scope-ap" class="animated-scope" viewBox="0 0 1536 960" width="1600" height="1000" role="img" aria-labelledby="scope-ap-title" font-family="Arial, sans-serif"><title id="scope-ap-title">Neuronal action potential and current pulse — illustrative animated recording</title><desc>Decorative schematic recording, not live model output or experimental data. A left-to-right sweep repeatedly reveals the trace.</desc><style>
  #scope-ap .acquire {transform-box:fill-box;transform-origin:left center;animation:scope-ap-sweep 6.4s linear infinite;}
  #scope-ap .cursor {animation:scope-ap-cursor 6.4s linear infinite;}
@@ -228,7 +228,7 @@ body.previews-static .animated-scope .interval{animation:none!important;opacity:
   window.addEventListener('resize',()=>{if(window.innerWidth>960)closeMenu()});
 </script><script>
 (()=>{const b=document.getElementById('preview-toggle');const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-function setStatic(value){document.body.classList.toggle('previews-static',value);b.setAttribute('aria-pressed',String(value));b.textContent=value?'Play previews':'Pause previews';}
-function syncMotion(){setStatic(motion.matches);b.disabled=motion.matches;if(motion.matches)b.textContent='Motion reduced';}
+function setStatic(value){document.body.classList.toggle('previews-static',value);b.setAttribute('aria-pressed',String(value));const label=value?'Play previews':'Pause previews';b.setAttribute('aria-label',label);b.title=label;}
+function syncMotion(){setStatic(motion.matches);b.disabled=motion.matches;if(motion.matches){b.setAttribute('aria-label','Preview motion disabled by system preference');b.title='Preview motion disabled by system preference';}}
 syncMotion();b.addEventListener('click',()=>setStatic(!document.body.classList.contains('previews-static')));if(motion.addEventListener)motion.addEventListener('change',syncMotion);})();
 </script></body></html>
