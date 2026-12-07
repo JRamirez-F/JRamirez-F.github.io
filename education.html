@@ -75,6 +75,14 @@
     .preview img {width:100%;height:100%;object-fit:contain;display:block}
     .preview-oscilloscope, .preview-sensory, .preview-reflex {background:transparent;border:0;padding:0;}
     .preview-oscilloscope img {object-fit:contain;}
+
+    /* Cardiac preview: static by default; no simulation or animation loop. */
+    .preview-heart {position:relative;background:transparent;border:0;padding:0;}
+    .preview-heart img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+    .preview-heart .heart-on {opacity:0;transition:opacity .24s ease;pointer-events:none;}
+    @media (hover:hover) and (pointer:fine) {.cardiac-education-card:hover .heart-on {opacity:1;}}
+    .cardiac-education-card:focus-within .heart-on {opacity:1;}
+    @media (prefers-reduced-motion:reduce) {.preview-heart .heart-on {transition:none;}}
   </style>
 
 <link rel="canonical" href="https://jramirez-f.github.io/education.html">
@@ -137,6 +145,25 @@
             <p>Explore the electrical properties of excitable cells through interactive, biophysically based simulations of neuronal action potentials and synaptic integration. Investigate ionic currents, neuronal excitability, refractory periods, and excitatory and inhibitory synaptic mechanisms.</p>
             <div class="meta">Interactive simulations · Electrophysiology · English / Spanish</div>
             <a class="resource-link" href="electrophysiology_V_lab.html">Explore the virtual lab →</a>
+          </div>
+        </div>
+      </article>
+    </li>
+    <li>
+      <article class="resource-card cardiac-education-card" aria-labelledby="cardiac-education-title">
+        <div class="resource-top">
+          <h2 id="cardiac-education-title">The Electrical Activity of the Heart</h2>
+          <span class="status">Available</span>
+        </div>
+        <div class="resource-body">
+          <figure class="preview preview-heart">
+            <img src="images/education_cardiac_heart_off.svg" alt="Anatomical heart showing the cardiac electrical conduction system" loading="lazy" decoding="async">
+            <img class="heart-on" src="images/education_cardiac_heart_on.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </figure>
+          <div class="description">
+            <p>Follow the electrical activity of the heart from sinoatrial pacemaker firing to ventricular activation. Explore regional cardiac action potentials, conduction, autonomic regulation, electrolyte changes and drug effects, and observe a reduced ECG computed from simulated membrane potentials.</p>
+            <div class="meta">Interactive simulation · Cardiac electrophysiology · English / Spanish · Live recordings</div>
+            <a class="resource-link" href="https://jramirez-f.github.io/Cardiac-Electrophysiology/release_reference/Cardiac_v070o_RC02c_EN_ES.html" target="_blank" rel="noopener noreferrer">Open simulator →</a>
           </div>
         </div>
       </article>
